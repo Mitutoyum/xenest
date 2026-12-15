@@ -1,7 +1,3 @@
-cmake_minimum_required(VERSION 3.20)
-
-project(Shared LANGUAGES CXX)
-
 add_library(Shared STATIC
     src/process.cpp
 )
