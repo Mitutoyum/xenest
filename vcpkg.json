@@ -1,0 +1,19 @@
+{
+    "dependencies": [
+    "cpp-httplib",
+    "luau",
+    "msgpack",
+    "nlohmann-json",
+    "openssl",
+    "replxx",
+    "xxhash",
+    "zstd",
+    "blake3"
+    ],
+    "overrides": [
+        {
+            "name": "luau",
+            "version": "0.746"
+        }
+    ]
+}
