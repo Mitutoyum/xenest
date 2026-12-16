@@ -180,10 +180,4 @@ function Closure.loadstring(source, chunk_name)
 	return chunk, err
 end
 
--- not possible externally without shellcode
--- function Closure.newcclosure(closure)
--- 	Utils:Assert(typeof(closure) == "function", "invalid argument #1 to 'newcclosure' (function expected, got " .. typeof(closure) .. ")", 2)
-
--- end
-
 return Closure
