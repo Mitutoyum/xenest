@@ -65,7 +65,16 @@ namespace Executor::Listeners {
         }
 
         while (iterator != end) {
-            entries.push_back(iterator->path().filename().string());
+            auto relative = std::filesystem::relative(iterator->path(), paths.workspace, ec);
+
+            if (ec) {
+                response.Set("message", ec.message());
+                response.Set("success", false);
+                bridge.Send(response);
+                return;
+            }
+
+            entries.push_back(relative.generic_string());
             iterator.increment(ec);
 
             if (ec) {
