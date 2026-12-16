@@ -24,9 +24,22 @@ function Closure.checkcaller()
 	return is_caller
 end
 
-function Closure.hookfunction(target, hook) -- non perfect hookfunction
+function Closure.hookfunction(target, hook)
 	Utils:Assert(typeof(target) == "function", "invalid argument #1 to 'hookfunction' (function expected, got " .. typeof(target) .. ")", 2)
 	Utils:Assert(typeof(hook) == "function", "invalid argument #2 to 'hookfunction' (function expected, got " .. typeof(hook) .. ")", 2)
+
+	local clone, err = hookfunction(target, hook)
+
+	if err then
+		error(err, 2)
+	end
+
+	return clone
+end
+
+function Closure.replaceclosure(target, hook)
+	Utils:Assert(typeof(target) == "function", "invalid argument #1 to 'replaceclosure' (function expected, got " .. typeof(target) .. ")", 2)
+	Utils:Assert(typeof(hook) == "function", "invalid argument #2 to 'replaceclosure' (function expected, got " .. typeof(hook) .. ")", 2)
 
 	local clone, err = hookfunction(target, hook)
 
@@ -111,6 +124,30 @@ end
 
 function Closure.isexecutorclosure(closure)
 	Utils:Assert(typeof(closure) == "function", "invalid argument #1 to 'isexecutorfunction' (function expected, got " .. typeof(closure) .. ")", 2)
+
+	local is_executor, err = isexecutorclosure(closure)
+
+	if err then
+		error(err, 2)
+	end
+
+	return is_executor
+end
+
+function Closure.checkclosure(closure)
+	Utils:Assert(typeof(closure) == "function", "invalid argument #1 to 'checkclosure' (function expected, got " .. typeof(closure) .. ")", 2)
+
+	local is_executor, err = isexecutorclosure(closure)
+
+	if err then
+		error(err, 2)
+	end
+
+	return is_executor
+end
+
+function Closure.isourclosure(closure)
+	Utils:Assert(typeof(closure) == "function", "invalid argument #1 to 'isourclosure' (function expected, got " .. typeof(closure) .. ")", 2)
 
 	local is_executor, err = isexecutorclosure(closure)
 
