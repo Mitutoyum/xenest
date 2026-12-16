@@ -69,7 +69,6 @@ extern "C" {
         }
 
         engine = std::make_unique<Executor::Engine>();
-        instance_mutex = mutex;
 
         ClearError();
         return EXECUTOR_TRUE;
@@ -77,13 +76,6 @@ extern "C" {
 
     EXECUTOR_API void Executor_Destroy(void) {
         engine.reset();
-
-        if (instance_mutex) {
-            ReleaseMutex(instance_mutex);
-            CloseHandle(instance_mutex);
-            instance_mutex = nullptr;
-        }
-
         ClearError();
     }
 
