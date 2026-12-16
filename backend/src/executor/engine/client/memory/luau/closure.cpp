@@ -67,8 +67,4 @@ namespace Executor::Luau {
 	TValue Closure::Uprefs() const {
 		return TValue(address + Offsets::Closure::Uprefs, process);
 	}
-
-	std::string Closure::DebugName() const {
-		return TString(ReadFrom<uintptr_t>(Offsets::Closure::DebugName), process).Data();
-	}
 }

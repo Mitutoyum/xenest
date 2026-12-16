@@ -12,7 +12,6 @@ namespace Executor::Luau {
 		TValue K() const;
 		uintptr_t P() const;
 		uintptr_t Code() const;
-		std::string DebugName() const;
 
 		int SizeK() const;
 		int SizeP() const;

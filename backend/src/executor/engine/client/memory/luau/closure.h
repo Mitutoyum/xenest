@@ -32,6 +32,5 @@ namespace Executor::Luau {
 
 		TValue Upvals() const;
 		TValue Uprefs() const;
-		std::string DebugName() const;
 	};
 }

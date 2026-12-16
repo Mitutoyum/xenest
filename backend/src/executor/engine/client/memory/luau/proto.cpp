@@ -18,10 +18,6 @@ namespace Executor::Luau {
 		return ReadFrom<uintptr_t>(Offsets::Proto::Code);
 	}
 
-	std::string Proto::DebugName() const {
-		return TString(ReadFrom<uintptr_t>(Offsets::Proto::DebugName), process).Data();
-	}
-
 	int Proto::SizeK() const {
 		return ReadFrom<int>(Offsets::Proto::SizeK);
 	}
