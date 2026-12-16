@@ -21,3 +21,5 @@ local function getsenv(script)
 
 	return senv
 end
+
+return getsenv
