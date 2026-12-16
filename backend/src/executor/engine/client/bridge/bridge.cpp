@@ -24,6 +24,7 @@
 #include "listeners/reflection/reflection.h"
 #include "listeners/script/script.h"
 
+#include "listeners/get_pushtable.h"
 #include "listeners/sandbox_thread.h"
 #include "listeners/test.h"
 
@@ -112,8 +113,9 @@ namespace Executor {
         Listeners::Reflection::Register(*this, process, logger);
         Listeners::Script::Register(*this, process, bytecoder, logger);
 
+        RegisterListener<Listeners::GetPushTable>(*this, process);
         RegisterListener<Listeners::SandboxThread>(*this, process, logger);
-        RegisterListener<Listeners::Test>(*this, process, logger);
+        // RegisterListener<Listeners::Test>(*this, process, logger);
     }
 
     Bridge::~Bridge() {
