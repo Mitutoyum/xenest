@@ -216,13 +216,13 @@ extern "C" {
         });
     }
 
-    EXECUTOR_API void Executor_SetAutoInject(bool toggle) {
+    EXECUTOR_API void Executor_SetAutoInject(ExecutorBool toggle) {
         if (!engine) return;
 
         engine->SetAutoInject(toggle);
     }
 
-    EXECUTOR_API void Executor_SetAutoExecute(bool toggle) {
+    EXECUTOR_API void Executor_SetAutoExecute(ExecutorBool toggle) {
         if (!engine) return;
 
         engine->SetAutoExecute(toggle);

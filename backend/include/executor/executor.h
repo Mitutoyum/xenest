@@ -57,8 +57,8 @@ EXECUTOR_API const char* Executor_GetName(void);
 EXECUTOR_API const char* Executor_GetVersion(void);
 
 EXECUTOR_API void Executor_SetLogCallback(ExecutorLogCallback callback, void* userdata);
-EXECUTOR_API void Executor_SetAutoInject(bool toggle);
-EXECUTOR_API void Executor_SetAutoExecute(bool toggle);
+EXECUTOR_API void Executor_SetAutoInject(ExecutorBool toggle);
+EXECUTOR_API void Executor_SetAutoExecute(ExecutorBool toggle);
 
 #ifdef __cplusplus
 }
