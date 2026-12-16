@@ -10,3 +10,5 @@ local function loadfile(path)
 
     return loadstring(content)
 end
+
+return loadfile
