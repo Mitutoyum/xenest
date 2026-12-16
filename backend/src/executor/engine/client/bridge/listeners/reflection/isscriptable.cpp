@@ -41,8 +41,6 @@ namespace Executor::Listeners {
         std::string property_name = data.Get<std::string>("property");
         Roblox::PropertyDescriptor property = instance.GetProperty(property_name);
 
-        auto properties = instance.GetProperties();
-
         if (property.IsValid()) {
             response.Set("scriptable", property.IsScriptable());
         }
