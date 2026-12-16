@@ -43,8 +43,8 @@ namespace Executor::Listeners {
         bool state = data.Get<bool>("state");
 
         if (property.IsValid()) {
+            response.Set("was_scriptable", property.IsScriptable());
             property.SetScriptable(state);
-            response.Set("scriptable", state);
         }
 
         response.Set("success", true);

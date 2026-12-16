@@ -16,7 +16,7 @@ local function setscriptable(object, property, state)
 		return nil, response.message
 	end
 
-	return response.scriptable
+	return response.was_scriptable
 end
 
 return setscriptable
