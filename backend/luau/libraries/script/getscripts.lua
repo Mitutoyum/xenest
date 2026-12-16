@@ -21,3 +21,5 @@ local function getscripts()
 
 	return scripts
 end
+
+return getscripts
