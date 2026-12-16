@@ -52,14 +52,6 @@ local function execute(Bridge, data)
 
 	for _, load in pairs(loads) do
 		if typeof(load) == "function" then
-			-- local thread = coroutine.create(load)
-
-			-- Bridge:SendAndReceive({
-			-- 	["action"] = "setthreadidentity",
-			-- 	["identity"] = 8,
-			-- 	["thread"] = tostring(thread):split(" ")[2]
-			-- })
-
 			local thread = Sandbox:Apply(load)
 
 			task.spawn(thread)
