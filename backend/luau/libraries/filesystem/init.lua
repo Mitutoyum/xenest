@@ -10,6 +10,7 @@ local loadfile = load_module("libraries/filesystem/loadfile")
 local makefolder = load_module("libraries/filesystem/makefolder")
 local readfile = load_module("libraries/filesystem/readfile")
 local writefile = load_module("libraries/filesystem/writefile")
+local dofile = load_module("libraries/filesystem/dofile")
 
 local Filesystem = {}
 
@@ -130,6 +131,15 @@ function Filesystem.writefile(path, content)
 	end
 end
 
+function Filesystem.dofile(path)
+	Utils:Assert(typeof(path) == "string", "invalid argument #1 to 'dofile' (string expected, got " .. typeof(path) .. ")", 2)
+
+	local err = dofile(path)
+
+	if err then
+		error(err, 2)
+	end
+end
 
 
 return Filesystem
