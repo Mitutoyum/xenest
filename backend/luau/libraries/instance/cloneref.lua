@@ -18,34 +18,28 @@ local function trigger_pushinstance(object)
 end
 
 local function cloneref(object)
-	local stream = Bridge:CreateStream()
+    local placeholder = table.create(1)
 
-	local placeholder = table.create(1)
-
-	stream:Send({
-		["action"] = "cloneref",
+	local response, err = Bridge:SendAndReceive({
+		["action"] = "get_pushtable",
 		["thread"] = tostring(coroutine.running()):split(" ")[2],
 		["placeholder"] = tostring(placeholder):split(" ")[2],
 	})
 
-	local response, err = stream:Receive()
-
-	Bridge:CloseStream(stream)
-
-
 	if not response then
-		return nil, err
+		return err
 	end
 
 	if not response.success then
-		return nil, response.message
+		return response.message
 	end
 	
 	if not placeholder[1] or typeof(placeholder) ~= "table" then
-		return nil, "invalid push table"
+		return "invalid push table"
 	end
 
 	local pushtable = placeholder[1]
+
 	local cache
 
 	for i, v in pairs(pushtable) do
