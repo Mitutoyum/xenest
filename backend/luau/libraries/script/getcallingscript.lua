@@ -1,5 +1,3 @@
-local Bridge = load_module("core/bridge")
-
 local getscriptfromthread = load_module("libraries/script/getscriptfromthread")
 
 local function getcallingscript()
