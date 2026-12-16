@@ -6,6 +6,7 @@ local delfolder = load_module("libraries/filesystem/delfolder")
 local isfile = load_module("libraries/filesystem/isfile")
 local isfolder = load_module("libraries/filesystem/isfolder")
 local listfiles = load_module("libraries/filesystem/listfiles")
+local loadfile = load_module("libraries/filesystem/loadfile")
 local makefolder = load_module("libraries/filesystem/makefolder")
 local readfile = load_module("libraries/filesystem/readfile")
 local writefile = load_module("libraries/filesystem/writefile")
@@ -87,8 +88,13 @@ end
 function Filesystem.loadfile(path)
 	Utils:Assert(typeof(path) == "string", "invalid argument #1 to 'loadfile' (string expected, got " .. typeof(path) .. ")", 2)
 
-	
+	local chunk, err, is_sys_err = loadfile(path)
 
+	if is_sys_err then
+		error(err, 2)
+	end
+
+	return chunk, err
 end
 
 function Filesystem.makefolder(path)
