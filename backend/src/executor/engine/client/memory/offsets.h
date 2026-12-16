@@ -5,7 +5,7 @@
 namespace Executor {
     namespace Offsets {
         namespace FakeDataModel {
-            inline constexpr uintptr_t Pointer = 0x9b1ef88;
+            inline constexpr uintptr_t Pointer = 0x9c92450;
             inline constexpr uintptr_t RealDataModel = 0x1f8;
         }
 
@@ -69,50 +69,50 @@ namespace Executor {
         }
 
         namespace Functions {
-            inline constexpr uintptr_t PushInstance = 0x1F91900;
+            inline constexpr uintptr_t PushInstance = 0x1FFD4C0;
         }
 
         namespace Constants {
-            inline constexpr uintptr_t InstanceTag = 0x9A9B964;
+            inline constexpr uintptr_t InstanceTag = 0x9C0E334;
         }
 
         namespace ScriptContext {
-            inline constexpr uintptr_t RequireBypass = 3040;
+            inline constexpr uintptr_t RequireBypass = 2904;
 
-            inline constexpr uintptr_t Facet = 2704;
-            inline constexpr uintptr_t LoadedModules = 56;
+            inline constexpr uintptr_t Facet = 2728;
+            inline constexpr uintptr_t LoadedModules = 136;
 
             inline constexpr uintptr_t GlobalStates = 416;
             inline constexpr uintptr_t VMStateSize = 800;
-            inline constexpr uintptr_t VMStateToState = 272;
-            inline constexpr uintptr_t StateToAsRaw = 528;
+            inline constexpr uintptr_t VMStateToState = 384;
+            inline constexpr uintptr_t StateToAsRaw = 280;
         }
 
         namespace LuaState {
-            inline constexpr uintptr_t Global = 24;
-            inline constexpr uintptr_t UserData = 96;
-            inline constexpr uintptr_t Namecall = 8;
-            inline constexpr uintptr_t GT = 104;
-            inline constexpr uintptr_t Top = 56;
+            inline constexpr uintptr_t Global = 32;
+            inline constexpr uintptr_t UserData = 16;
+            inline constexpr uintptr_t Namecall = 104;
+            inline constexpr uintptr_t GT = 112;
+            inline constexpr uintptr_t Top = 24;
 
-            inline constexpr uintptr_t CI = 48;
-            inline constexpr uintptr_t BaseCI = 80;
+            inline constexpr uintptr_t CI = 64;
+            inline constexpr uintptr_t BaseCI = 128;
         }
 
         namespace GlobalState {
-            inline constexpr uintptr_t GCThresold = 48;
-            inline constexpr uintptr_t CurrentWhite = 42;
-            inline constexpr uintptr_t GCState = 41;
+            inline constexpr uintptr_t GCThresold = 0;
+            inline constexpr uintptr_t CurrentWhite = 18;
+            inline constexpr uintptr_t GCState = 17;
             inline constexpr uintptr_t PtrEncActive = 21704;
-            inline constexpr uintptr_t MT = 1096;
-            inline constexpr uintptr_t AllGCOPages = 816;
+            inline constexpr uintptr_t MT = 824;
+            inline constexpr uintptr_t AllGCOPages = 440;
             inline constexpr uintptr_t Registry = 1568;
-            inline constexpr uintptr_t MainThread = 168;
+            inline constexpr uintptr_t MainThread = 488;
         }
 
         struct CommonHeader {
-            uint8_t MemCat;
             uint8_t TypeTag;
+            uint8_t MemCat;
             uint8_t Marked;
         };
 
@@ -130,9 +130,9 @@ namespace Executor {
         };
 
         namespace CallInfo {
-            inline constexpr uintptr_t Func = 16;
+            inline constexpr uintptr_t Func = 8;
             inline constexpr uintptr_t Base = 0;
-            inline constexpr uintptr_t Top = 24;
+            inline constexpr uintptr_t Top = 16;
         }
         
         namespace UpVal {
@@ -140,51 +140,51 @@ namespace Executor {
         }
 
         namespace ExtraSpace {
-            inline constexpr uintptr_t Identity = 120;
-            inline constexpr uintptr_t Capabilities = 64;
-            inline constexpr uintptr_t Source = 104;
+            inline constexpr uintptr_t Identity = 88;
+            inline constexpr uintptr_t Capabilities = 128;
+            inline constexpr uintptr_t Source = 144;
         }
 
         namespace Proto {
-            inline constexpr uintptr_t K = 96;
-            inline constexpr uintptr_t SizeK = 168;
-            inline constexpr uintptr_t P = 144;
-            inline constexpr uintptr_t SizeP = 156;
-            inline constexpr uintptr_t Code = 104;
-            inline constexpr uintptr_t SizeCode = 180;
-            inline constexpr uintptr_t DebugName = 24;
+            inline constexpr uintptr_t K = 72;
+            inline constexpr uintptr_t SizeK = 164;
+            inline constexpr uintptr_t P = 24;
+            inline constexpr uintptr_t SizeP = 180;
+            inline constexpr uintptr_t Code = 80;
+            inline constexpr uintptr_t SizeCode = 176;
+            // inline constexpr uintptr_t DebugName = 24;
 
-            inline constexpr uintptr_t IsVarArg = 5;
-            inline constexpr uintptr_t NumParams = 4;
-            inline constexpr uintptr_t MaxStackSize = 3;
+            inline constexpr uintptr_t IsVarArg = 3;
+            inline constexpr uintptr_t NumParams = 7;
+            inline constexpr uintptr_t MaxStackSize = 4;
         }
 
         namespace LuaTable {
-            inline constexpr uintptr_t SafeEnv = 5;
+            inline constexpr uintptr_t SafeEnv = 3;
             inline constexpr uintptr_t ReadOnly = 6;
             inline constexpr uintptr_t LSizeNode = 4;
             inline constexpr uintptr_t SizeArray = 8;
-            inline constexpr uintptr_t Metatable = 40;
-            inline constexpr uintptr_t Node = 16;
-            inline constexpr uintptr_t Array = 24;
+            inline constexpr uintptr_t Metatable = 16;
+            inline constexpr uintptr_t Node = 32;
+            inline constexpr uintptr_t Array = 40;
         }
 
         namespace Closure {
-            inline constexpr uintptr_t IsC = 3;
+            inline constexpr uintptr_t IsC = 5;
             inline constexpr uintptr_t Env = 16;
             inline constexpr uintptr_t P = 24;
-            inline constexpr uintptr_t F = 24;
-            inline constexpr uintptr_t DebugName = 24;
+            inline constexpr uintptr_t F = 40;
+            // inline constexpr uintptr_t DebugName = 24;
 
-            inline constexpr uintptr_t NUpvalues = 5;
+            inline constexpr uintptr_t NUpvalues = 6;
             inline constexpr uintptr_t Upvals = 48;
             inline constexpr uintptr_t Uprefs = 32;
 
-            inline constexpr uintptr_t StackSize = 4;
+            inline constexpr uintptr_t StackSize = 3;
         }
 
-            namespace FFlagDataBank {
-            inline constexpr uintptr_t Pointer = 0x897EB28;
+        namespace FFlagDataBank {
+            inline constexpr uintptr_t Pointer = 0x8B03B58;
         }
 
         namespace ValueGetSet {
