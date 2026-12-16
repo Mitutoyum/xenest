@@ -25,7 +25,7 @@ namespace Executor::Listeners {
         if (data.Has("id"))
             response.Set("id", data.Get<std::string>("id"));
 
-        if (!data.Has("thread") || !data.Has("sandboxed_environment")) {
+        if (!data.Has("thread") || !data.Has("environment")) {
             if (data.Has("id")) {
                 response.Set("message", "missing required fields");
                 response.Set("success", false);
@@ -36,9 +36,9 @@ namespace Executor::Listeners {
         }
 
         Luau::LuaState thread(String::StringToAddress(data.Get<std::string>("thread")), &process);
-        Luau::LuaTable sandboxed_environment(String::StringToAddress(data.Get<std::string>("sandboxed_environment")), &process);
+        Luau::LuaTable environment(String::StringToAddress(data.Get<std::string>("environment")), &process);
 
-        thread.SetGT(sandboxed_environment);
+        thread.SetGT(environment);
 
         response.Set("success", true);
         bridge.Send(response);

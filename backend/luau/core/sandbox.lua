@@ -105,7 +105,7 @@ function Sandbox:Apply(load)
 	local response, err = Bridge:SendAndReceive({
 		["action"] = "sandbox_thread",
 		["thread"] = tostring(thread):split(" ")[2],
-		["sandboxed_environment"] = tostring(sandboxed_environment):split(" ")[2],
+		["environment"] = tostring(sandboxed_environment):split(" ")[2],
 	})
 
 	if not response then
