@@ -14,7 +14,7 @@ local function getscripts()
 	for _, gco in gc do
 		if typeof(gco) ~= "Instance" then continue end
 
-		if gco:IsA("BaseScript") or gco.ClassName == "ModuleScript" then
+		if gco.ClassName == "Script" or gco.ClassName == "LocalScript" or gco.ClassName == "ModuleScript" then
 			table.insert(scripts, gco)
 		end
 	end
