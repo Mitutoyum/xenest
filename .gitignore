@@ -1,4 +1,6 @@
 .vscode/
 build/
 
+backend/generated/
+
 CMakeUserPresets.json
