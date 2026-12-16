@@ -119,4 +119,17 @@ function Script.getscriptclosure(script)
 	return closure
 end
 
+function Script.getscriptfunction(script)
+	Utils:Assert(typeof(script) == "Instance", "invalid argument #1 to 'getscriptfunction' (BaseScript or ModuleScript expected, got " .. typeof(script) .. ") ", 2)
+	Utils:Assert(script.ClassName == "LocalScript" or script.ClassName == "ModuleScript", "invalid argument #1 to 'getscriptfunction' (LocalScript or ModuleScript expected, got " .. script.ClassName .. ") ", 2)
+
+	local closure, err = getscriptclosure(script)
+
+	if err then
+		error(err, 2)
+	end
+
+	return closure
+end
+
 return Script
