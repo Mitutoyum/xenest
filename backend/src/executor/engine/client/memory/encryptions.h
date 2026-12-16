@@ -11,11 +11,11 @@ namespace Executor {
 
     namespace Encryptions {
         namespace ScriptContext {
-            inline constexpr EncryptionType VMSTATE_ENC = RSUB;
+            inline constexpr EncryptionType VMSTATE_ENC = XOR;
         }
 
         namespace Udata {
-            inline constexpr EncryptionType METATABLE_ENC = XOR;
+            inline constexpr EncryptionType METATABLE_ENC = RSUB;
         }
     }
 }
