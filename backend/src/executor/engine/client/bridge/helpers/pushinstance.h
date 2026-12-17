@@ -165,7 +165,7 @@ namespace Executor::Luau {
 				return std::unexpected("not enough instance nodes");
 		}
 
-		uint8_t instance_tag = process.Read<uint8_t>(process.GetBaseAddress() + Offsets::Constants::InstanceTag);
+		int instance_tag = process.Read<int>(process.GetBaseAddress() + Offsets::Constants::InstanceTag);
 
 		TValue userdata_array = userdatas.Array();
 		for (int i = 0; i < userdatas.SizeArray(); i++) {
