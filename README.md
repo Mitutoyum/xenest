@@ -11,6 +11,7 @@ Roblox scripting suite for developers
 * [CMake](https://cmake.org/)
 * [vcpkg](https://github.com/microsoft/vcpkg)
 * [git](https://git-scm.com/)
+* [LLVM/Clang](https://clang.llvm.org/) (Recommended compiler)
 
 ### Build Instructions
 
