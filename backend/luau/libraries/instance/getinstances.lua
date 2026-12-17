@@ -4,7 +4,7 @@ local function getinstances()
 	local placeholder = table.create(1)
 
 	local response, err = Bridge:SendAndReceive({
-		["action"] = "getinstances",
+		["action"] = "get_pushtable",
 		["thread"] = tostring(coroutine.running()):split(" ")[2],
 		["placeholder"] = tostring(placeholder):split(" ")[2]
 	})
