@@ -48,61 +48,6 @@ namespace Executor {
 
         const Logger& logger
     ) : process(process), paths(paths), bytecoder(bytecoder), container(container), hook_registry(hook_registry), teleport_queue(teleport_queue), logger(logger) {
-        // listeners.push_back(std::make_unique<Listeners::Loadstring>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetScriptBytecode>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetScriptHash>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetScriptFromThread>(*this, process));
-        // //_listeners.push_back(std::make_unique<Listeners::GetLoadedModules>());
-        // listeners.push_back(std::make_unique<Listeners::GetSenv>(*this, process));
-
-
-        // listeners.push_back(std::make_unique<Listeners::CloneRef>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::CompareInstances>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetInstances>(*this, process));
-
-        // listeners.push_back(std::make_unique<Listeners::Request>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::QueueOnTeleport>(*this, process, teleport_queue));
-
-        // listeners.push_back(std::make_unique<Listeners::SetThreadIdentity>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetThreadIdentity>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::IsScriptable>());
-        // //_listeners.push_back(std::make_unique<Listeners::SetFFlag>());
-        // //_listeners.push_back(std::make_unique<Listeners::GetFFlag>());
-
-        // listeners.push_back(std::make_unique<Listeners::SetReadOnly>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::IsReadOnly>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetRawMetatable>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::SetRawMetatable>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetNamecallMethod>(*this, process));
-
-        // listeners.push_back(std::make_unique<Listeners::IsCClosure>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::CheckCaller>(*this, process));
-
-        // listeners.push_back(std::make_unique<Listeners::GetGC>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetReg>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetRenv>(*this, process));
-
-        // listeners.push_back(std::make_unique<Listeners::GetConstants>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetConstant>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::SetConstant>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetUpvalues>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetUpvalue>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetStack>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::SetStack>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetProto>(*this, process));
-        // listeners.push_back(std::make_unique<Listeners::GetProtos>(*this, process));
-
-        // listeners.push_back(std::make_unique<Listeners::AppendFile>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::DelFile>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::DelFolder>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::IsFile>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::IsFolder>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::ListFiles>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::MakeFolder>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::ReadFile>(*this, file_manager));
-        // listeners.push_back(std::make_unique<Listeners::WriteFile>(*this, file_manager));
-
-
         Listeners::Closure::Register(*this, process, container, bytecoder, hook_registry, logger);
         Listeners::Debug::Register(*this, process, logger);
         Listeners::Environment::Register(*this, process, container, logger);
