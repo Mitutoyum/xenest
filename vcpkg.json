@@ -9,11 +9,5 @@
     "xxhash",
     "zstd",
     "blake3"
-    ],
-    "overrides": [
-        {
-            "name": "luau",
-            "version": "0.746"
-        }
     ]
 }

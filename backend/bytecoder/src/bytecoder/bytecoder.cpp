@@ -9,19 +9,10 @@
 #include <zstd.h>
 #include <xxhash.h>
 #include <Luau/Compiler.h>
-#include <Luau/BytecodeUtils.h>
 
 namespace Executor {
-    void BytecodeEncoder::encode(uint32_t* data, size_t count) {
-        for (auto i = 0u; i < count;) {
-            auto& opcode = *reinterpret_cast<uint8_t*>(data + i);
-            i += Luau::getOpLength(LuauOpcode(opcode));
-            opcode *= 227;
-        }
-    }
-
     std::expected<std::string, std::string> Bytecoder::Compile(const std::string& source) {
-        const std::string bytecode = Luau::compile(source, {}, {}, &encoder);
+        const std::string bytecode = Luau::compile(source, {}, {});
 
         if (bytecode[0] == '\0') {
             std::string error_message = bytecode;
@@ -33,8 +24,6 @@ namespace Executor {
         std::vector<uint8_t> signed_bytecode = signer.Sign(std::span<const uint8_t>(reinterpret_cast<const uint8_t*>(bytecode.data()), bytecode.size()));
 
         return Compress(std::string(reinterpret_cast<const char*>(signed_bytecode.data()), signed_bytecode.size()));
-
-        // return Compress(bytecode);
     }
 
     std::string Bytecoder::Compress(const std::string& bytecode) const {
