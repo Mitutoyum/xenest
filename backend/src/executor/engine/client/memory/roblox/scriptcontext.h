@@ -29,6 +29,6 @@ namespace Executor::Roblox {
 		void SetRequireBypass(bool state) const;
 
 		Luau::LuaState LuaState(Context context) const;
-		std::vector<ModuleScript> LoadedModules(const Logger& logger) const;
+		std::vector<ModuleScript> LoadedModules() const;
 	};
 }

@@ -56,7 +56,7 @@ namespace Executor::Listeners {
             return;
         }
 
-        std::vector<Roblox::ModuleScript> loaded_modules = scriptcontext.LoadedModules(logger);
+        std::vector<Roblox::ModuleScript> loaded_modules = scriptcontext.LoadedModules();
         std::vector<std::string> module_paths;
     
         for (const auto& module : loaded_modules) {

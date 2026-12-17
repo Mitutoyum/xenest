@@ -34,7 +34,7 @@ namespace Executor::Roblox {
 		return Luau::LuaState(luastate, process);
 	}
 
-    std::vector<ModuleScript> ScriptContext::LoadedModules(const Logger& logger) const {
+    std::vector<ModuleScript> ScriptContext::LoadedModules() const {
         std::vector<ModuleScript> loaded_modules;
 
         uintptr_t set = address + Offsets::ScriptContext::Facet + Offsets::ScriptContext::LoadedModules;
