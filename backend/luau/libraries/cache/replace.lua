@@ -17,10 +17,6 @@ local function replace(object1, object2)
 		return response.message
 	end
 	
-	if not placeholder[1] or typeof(placeholder) ~= "table" then
-		return "invalid push table"
-	end
-
 	local pushtable = placeholder[1]
 
 	for i, v in pairs(pushtable) do

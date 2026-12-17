@@ -31,11 +31,11 @@ namespace Executor::Listeners {
         }
 
         Luau::LuaState thread(String::StringToAddress(data.Get<std::string>("thread")), &process);
-        Luau::LuaTable registry(thread.Global().Registry().GetValue<uintptr_t>(), &process);
-
         Luau::LuaTable pushtable;
 
 		{
+            Luau::LuaTable registry(thread.Global().Registry().GetValue<uintptr_t>(), &process);
+
 			int sizenode = 1 << registry.LSizeNode();
 			Luau::LuaNode nodes = registry.Node();
 
@@ -46,6 +46,11 @@ namespace Executor::Listeners {
 				if (key.GetTypeTag() != Luau::LUA_TLIGHTUSERDATA) continue;
 
 				if (key.GetValue<uintptr_t>() == (process.GetBaseAddress() + Offsets::Functions::PushInstance)) {
+                    auto header = process.Read<Offsets::CommonHeader>(node.Val().GetValue<uintptr_t>());
+
+                    if (header.TypeTag != Luau::LUA_TTABLE)
+                        continue;
+
 					pushtable = Luau::LuaTable(node.Val().GetValue<uintptr_t>(), &process);
 					break;
 				}

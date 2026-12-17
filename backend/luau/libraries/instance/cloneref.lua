@@ -34,12 +34,7 @@ local function cloneref(object)
 		return response.message
 	end
 	
-	if not placeholder[1] or typeof(placeholder) ~= "table" then
-		return "invalid push table"
-	end
-
 	local pushtable = placeholder[1]
-
 	local cache
 
 	for i, v in pairs(pushtable) do
