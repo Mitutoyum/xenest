@@ -112,7 +112,6 @@ add_library(Backend SHARED
     src/executor/engine/client/bridge/listeners/filesystem/writefile.cpp
     src/executor/engine/client/bridge/listeners/instance/instance.cpp
     src/executor/engine/client/bridge/listeners/instance/compareinstances.cpp
-    src/executor/engine/client/bridge/listeners/instance/getinstances.cpp
     src/executor/engine/client/bridge/listeners/metatable/metatable.cpp
     src/executor/engine/client/bridge/listeners/metatable/getnamecallmethod.cpp
     src/executor/engine/client/bridge/listeners/metatable/getrawmetatable.cpp
