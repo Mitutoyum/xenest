@@ -30,7 +30,7 @@ namespace Executor::Listeners {
 
         Luau::LuaTable table(String::StringToAddress(data.Get<std::string>("table")), &process);
 
-        response.Set("isreadonly", table.GetReadOnly());
+        response.Set("readonly", table.GetReadOnly());
         response.Set("success", true);
         bridge.Send(response);
     }
