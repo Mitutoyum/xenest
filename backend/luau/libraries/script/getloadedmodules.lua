@@ -25,10 +25,10 @@ local function getloadedmodules()
 		return {}
 	end
 
-	local placeholder = buffer.create(response.size)
+	local loaded_modules = table.create(response.size)
 
 	stream:Send({
-		["placeholder"] = tostring(placeholder):split(" ")[2]
+		["placeholder"] = tostring(loaded_modules):split(" ")[2]
 	})
 	
 	local success, err = stream:Wait()
@@ -37,15 +37,6 @@ local function getloadedmodules()
 
 	if not success then
 		return nil, err
-	end
-
-	local loaded_modules = {}
-	local module_paths = msgpack.decode(buffer.tostring(placeholder))
-
-	for _, path in pairs(module_paths) do
-		local module = Utils:FindFirstChildFromPath(path)
-
-		table.insert(loaded_modules, module)
 	end
 	
 	return loaded_modules
