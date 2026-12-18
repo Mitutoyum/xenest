@@ -5,7 +5,7 @@
 namespace Executor {
     namespace Offsets {
         namespace FakeDataModel {
-            inline constexpr uintptr_t Pointer = 0x9c92450;
+            inline constexpr uintptr_t Pointer = 0x940D470;
             inline constexpr uintptr_t RealDataModel = 0x1f8;
         }
 
@@ -69,11 +69,11 @@ namespace Executor {
         }
 
         namespace Functions {
-            inline constexpr uintptr_t PushInstance = 0x1FFD4C0;
+            inline constexpr uintptr_t PushInstance = 0x1FFD560;
         }
 
         namespace Constants {
-            inline constexpr uintptr_t InstanceTag = 0x9C0E334;
+            inline constexpr uintptr_t InstanceTag = 0x9389124;
         }
 
         namespace ScriptContext {
@@ -184,7 +184,7 @@ namespace Executor {
         }
 
         namespace FFlagDataBank {
-            inline constexpr uintptr_t Pointer = 0x8B03B58;
+            inline constexpr uintptr_t Pointer = 0x8B039D8;
         }
 
         namespace ValueGetSet {
